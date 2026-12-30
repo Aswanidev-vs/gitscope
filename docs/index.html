@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GitScope is a fast, keyboard-first desktop Git client built with Go and Wails. Status, history, conflicts, and a console in one warm editorial surface." />
+  <title>GitScope — Git, read in ink and signal</title>
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="GitScope home">
+        <img class="brand-mark" src="assets/img/gitscope-mark.png" alt="" width="28" height="28" />
+        <span class="brand-name">GitScope</span>
+        <span class="brand-version mono">v2.0.2</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#atlas">Atlas</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#theme">Theme</a>
+        <a href="#limits">Limits</a>
+        <a class="nav-cta" href="https://github.com/Aswanidev-vs/gitscope" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ─── HERO ─────────────────────────────────────── -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow mono">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Go · Wails v2 · desktop Git client
+          </p>
+          <h1 class="hero-title" id="hero-title">
+            <span class="word">Git,</span>
+            <span class="word">read</span>
+            <span class="word">in</span>
+            <span class="word word--signal">ink</span>
+            <span class="word word--signal">and</span>
+            <span class="word word--signal">signal.</span>
+          </h1>
+          <p class="hero-lede">
+            A desktop companion for everyday Git work: repository status, file-level changes, a commit composer,
+            real history, conflict resolution, and a color-coded console — all in one warm, keyboard-first surface.
+            Git stays local. No account, no cloud, no terminal gymnastics.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary magnetic" href="#build">
+              <span>Build from source</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost magnetic" href="https://github.com/Aswanidev-vs/gitscope" target="_blank" rel="noopener noreferrer">
+              <span>View on GitHub</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <dl class="hero-facts" aria-label="Project facts">
+            <div>
+              <dt class="mono">5</dt>
+              <dd>views: Repository, Dashboard, History, Docs, About</dd>
+            </div>
+            <div>
+              <dt class="mono">33</dt>
+              <dd>commands reachable from the palette</dd>
+            </div>
+            <div>
+              <dt class="mono">1</dt>
+              <dd>accent color: amber signal</dd>
+            </div>
+            <div>
+              <dt class="mono">0</dt>
+              <dd>network calls required to render the UI</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <div class="scope-frame" id="scopeFrame">
+            <div class="scope-rail">
+              <span class="scope-mark"><img src="assets/img/gitscope-mark.png" alt="" width="20" height="20" /></span>
+              <div class="scope-nav">
+                <span class="is-active">Repo</span>
+                <span>Dash</span>
+                <span>History</span>
+                <span>Docs</span>
+                <span>About</span>
+              </div>
+            </div>
+            <div class="scope-main">
+              <div class="scope-topbar">
+                <span class="mono scope-path">G:\gitscope</span>
+                <span class="scope-branch mono">main</span>
+                <span class="scope-sync mono">↑ 2  ↓ 1</span>
+              </div>
+              <div class="scope-cards">
+                <div class="scope-card">
+                  <span class="micro">Branch</span>
+                  <strong>main</strong>
+                </div>
+                <div class="scope-card">
+                  <span class="micro">Staged</span>
+                  <strong>2</strong>
+                </div>
+                <div class="scope-card">
+                  <span class="micro">Changed</span>
+                  <strong>5</strong>
+                </div>
+                <div class="scope-card">
+                  <span class="micro">Conflicts</span>
+                  <strong>2</strong>
+                </div>
+              </div>
+              <div class="scope-changes">
+                <div class="scope-row">
+                  <span class="scope-code is-mod">M</span>
+                  <span class="mono">frontend/src/main.js</span>
+                  <span class="scope-diff mono">+128  -41</span>
+                </div>
+                <div class="scope-row">
+                  <span class="scope-code is-add">A</span>
+                  <span class="mono">docs/README.md</span>
+                  <span class="scope-diff mono">+86  -0</span>
+                </div>
+                <div class="scope-row">
+                  <span class="scope-code is-mod">M</span>
+                  <span class="mono">internal/git/git_go.go</span>
+                  <span class="scope-diff mono">+12  -4</span>
+                </div>
+                <div class="scope-row">
+                  <span class="scope-code is-del">D</span>
+                  <span class="mono">utils/legacy.go</span>
+                  <span class="scope-diff mono">+0  -37</span>
+                </div>
+              </div>
+              <div class="scope-composer">
+                <span class="mono scope-placeholder">feat(ui): polish rail tooltips…</span>
+                <button class="scope-commit">Commit</button>
+              </div>
+            </div>
+          </div>
+          <div class="signal-orbit" aria-hidden="true">
+            <svg viewBox="0 0 420 420" role="img" aria-label="">
+              <defs>
+                <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff8a3c" stop-opacity="0.35" />
+                  <stop offset="100%" stop-color="#ff8a3c" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle class="orbit-halo" cx="210" cy="210" r="180" fill="url(#orbitGlow)" />
+              <circle class="orbit-ring orbit-ring--outer" cx="210" cy="210" r="170" />
+              <circle class="orbit-ring orbit-ring--inner" cx="210" cy="210" r="118" />
+              <g class="orbit-nodes">
+                <circle cx="210" cy="40" r="5" />
+                <circle cx="352" cy="120" r="4" />
+                <circle cx="380" cy="260" r="5" />
+                <circle cx="250" cy="372" r="4" />
+                <circle cx="90" cy="330" r="5" />
+                <circle cx="40" cy="180" r="4" />
+                <circle cx="120" cy="70" r="5" />
+              </g>
+              <g class="orbit-links" fill="none" stroke="rgba(255,138,60,0.28)" stroke-width="1">
+                <line x1="210" y1="40" x2="352" y2="120" />
+                <line x1="352" y1="120" x2="380" y2="260" />
+                <line x1="380" y1="260" x2="250" y2="372" />
+                <line x1="250" y1="372" x2="90" y2="330" />
+                <line x1="90" y1="330" x2="40" y2="180" />
+                <line x1="40" y1="180" x2="120" y2="70" />
+                <line x1="120" y1="70" x2="210" y2="40" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-hint mono" aria-hidden="true">
+        <span>scroll</span>
+        <span class="scroll-line"></span>
+      </div>
+    </section>
+
+    <!-- ─── MANIFESTO ───────────────────────────────── -->
+    <section class="manifesto" id="manifesto" aria-labelledby="manifesto-title">
+      <div class="container manifesto-grid">
+        <div>
+          <p class="micro reveal">Position</p>
+          <h2 class="display reveal" id="manifesto-title">
+            Terminal power, <em>editorial calm.</em>
+          </h2>
+        </div>
+        <div class="manifesto-body">
+          <p class="reveal">
+            Most Git GUIs either hide Git behind abstractions or dump raw terminal output into a scrollback.
+            GitScope keeps the real commands visible — status, log, diff, stash, rebase, conflict resolution —
+            but gives them a surface you can scan in seconds.
+          </p>
+          <p class="reveal">
+            The interface is warm ink and bone type with a single amber signal accent. Grain, hairlines, and
+            staggered motion do the work that gradients and glass usually do, so the product stays readable
+            in daylight and at 2 a.m.
+          </p>
+          <ul class="manifesto-list reveal">
+            <li><span class="mono">Ctrl/⌘ K</span> command palette with all 33 commands</li>
+            <li><span class="mono">1–5</span> jumps between Repository, Dashboard, History, Docs, About</li>
+            <li><span class="mono">/</span> focuses the active filter; <span class="mono">Esc</span> closes overlays</li>
+            <li>Visible focus rings, dialog focus trap, <span class="mono">aria-live</span> console and toasts</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ATLAS ───────────────────────────────────── -->
+    <section class="atlas" id="atlas" aria-labelledby="atlas-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="micro">Command atlas</p>
+          <h2 class="display" id="atlas-title">Thirty-three commands, grouped by the work they do.</h2>
+          <p class="section-lede">
+            Nothing is buried in a submenu. The palette searches every command, and the same actions are
+            reachable from the pages that own them.
+          </p>
+        </div>
+        <div class="atlas-grid">
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">01 · Common</span>
+              <h3>Start and ship</h3>
+            </header>
+            <ul>
+              <li><code>Init</code><span>Create a repository in the selected folder</span></li>
+              <li><code>Stage All</code><span>Stage the working tree</span></li>
+              <li><code>Status</code><span>Standard, short, and branch formats</span></li>
+              <li><code>Commit</code><span>Composer with inline empty-message validation</span></li>
+              <li><code>Push</code><span>Upstream tracking included</span></li>
+              <li><code>Log</code><span>Oneline, graph, and pretty formats</span></li>
+            </ul>
+          </article>
+
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">02 · Branches</span>
+              <h3>Move the line</h3>
+            </header>
+            <ul>
+              <li><code>Branch Create/Delete</code><span>With origin upstream attempt</span></li>
+              <li><code>Switch</code><span>Change the active branch</span></li>
+              <li><code>Merge</code><span>Merge another branch in</span></li>
+              <li><code>Rename</code><span>Rename a local branch</span></li>
+              <li><code>Tag</code><span>List, create, delete, push tags</span></li>
+            </ul>
+          </article>
+
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">03 · Remote</span>
+              <h3>Sync with origin</h3>
+            </header>
+            <ul>
+              <li><code>Remote</code><span>List, add, remove remotes</span></li>
+              <li><code>Fetch</code><span>Update remote refs</span></li>
+              <li><code>Pull</code><span>Pull with branch selection</span></li>
+              <li><code>Clone</code><span>Clone into the selected destination</span></li>
+              <li><code>Cherry-pick</code><span>Apply a specific commit</span></li>
+            </ul>
+          </article>
+
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">04 · History</span>
+              <h3>Read the past</h3>
+            </header>
+            <ul>
+              <li><code>Log</code><span>Filterable commit history</span></li>
+              <li><code>Revert</code><span>Revert a selected commit</span></li>
+              <li><code>Show</code><span>Full details, stats, or patch</span></li>
+              <li><code>Shortlog</code><span>Summarize by author</span></li>
+              <li><code>Reflog</code><span>Browse recovery entries</span></li>
+            </ul>
+          </article>
+
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">05 · Changes</span>
+              <h3>Inspect and clean</h3>
+            </header>
+            <ul>
+              <li><code>Diff</code><span>Unstaged, staged, named-only, stat</span></li>
+              <li><code>Stash</code><span>Save, pop, list, drop, apply</span></li>
+              <li><code>Clean</code><span>Preview or force-remove untracked files</span></li>
+              <li><code>Ls-Files</code><span>Inspect tracked files</span></li>
+              <li><code>.gitignore</code><span>Create or edit inside the app</span></li>
+            </ul>
+          </article>
+
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">06 · Advanced</span>
+              <h3>Repair and restructure</h3>
+            </header>
+            <ul>
+              <li><code>Reset</code><span>Soft, mixed, or hard to any target</span></li>
+              <li><code>Rebase</code><span>Continue, abort, skip, onto</span></li>
+              <li><code>Undo</code><span>Undo the last commit</span></li>
+              <li><code>Worktree</code><span>Manage multiple working trees</span></li>
+              <li><code>Conflicts</code><span>File-by-file resolution</span></li>
+            </ul>
+          </article>
+
+          <article class="atlas-group reveal">
+            <header>
+              <span class="micro">07 · Tools</span>
+              <h3>Measure and sync</h3>
+            </header>
+            <ul>
+              <li><code>Blame</code><span>Per-line annotations for any file</span></li>
+              <li><code>Magic Sync</code><span>Stash, fetch, pull --rebase, pop</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── WORKFLOW ───────────────────────────────── -->
+    <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+      <div class="container workflow-grid">
+        <div class="workflow-copy">
+          <p class="micro reveal">Workflow</p>
+          <h2 class="display reveal" id="workflow-title">From folder to commit without leaving the surface.</h2>
+          <ol class="workflow-steps">
+            <li class="reveal">
+              <span class="step-num mono">01</span>
+              <div>
+                <h3>Select or init a folder</h3>
+                <p>Use the native picker, or initialize the selected path as a Git repository.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num mono">02</span>
+              <div>
+                <h3>Read the real status</h3>
+                <p>Branch, ahead/behind, staged, changed, and genuine unmerged paths — stderr warnings are filtered out.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num mono">03</span>
+              <div>
+                <h3>Stage and compose</h3>
+                <p>Stage all, inspect diffs, then commit with inline empty-message validation.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num mono">04</span>
+              <div>
+                <h3>Sync safely</h3>
+                <p>Push, pull, or run Magic Sync: stash, fetch, pull --rebase, stash pop.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num mono">05</span>
+              <div>
+                <h3>Inspect history</h3>
+                <p>Oneline, graph, or pretty formats with a text filter; show, copy, or revert any commit.</p>
+              </div>
+            </li>
+            <li class="reveal">
+              <span class="step-num mono">06</span>
+              <div>
+                <h3>Resolve conflicts</h3>
+                <p>Keep mine or take theirs file by file; manually edited files resolve through Stage all.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+        <div class="workflow-visual reveal" aria-hidden="true">
+          <svg class="trace-svg" viewBox="0 0 760 420" role="img" aria-label="">
+            <defs>
+              <linearGradient id="traceGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff8a3c" stop-opacity="0.2" />
+                <stop offset="50%" stop-color="#ff8a3c" />
+                <stop offset="100%" stop-color="#ffa160" />
+              </linearGradient>
+            </defs>
+            <g class="trace-grid">
+              <line x1="0" y1="60" x2="760" y2="60" />
+              <line x1="0" y1="140" x2="760" y2="140" />
+              <line x1="0" y1="220" x2="760" y2="220" />
+              <line x1="0" y1="300" x2="760" y2="300" />
+              <line x1="0" y1="380" x2="760" y2="380" />
+            </g>
+            <path class="trace-main" d="M 40 360 C 120 360, 140 260, 220 260 S 300 140, 380 140 S 460 220, 540 220 S 620 80, 720 80" />
+            <path class="trace-branch" d="M 220 260 C 260 260, 280 320, 340 320 S 400 300, 460 300" />
+            <g class="trace-nodes">
+              <circle cx="40" cy="360" r="6" />
+              <circle cx="220" cy="260" r="6" />
+              <circle cx="380" cy="140" r="6" />
+              <circle cx="540" cy="220" r="6" />
+              <circle cx="720" cy="80" r="6" />
+              <circle cx="340" cy="320" r="5" />
+              <circle cx="460" cy="300" r="5" />
+            </g>
+            <g class="trace-labels mono">
+              <text x="44" y="348">init</text>
+              <text x="224" y="248">stage</text>
+              <text x="384" y="128">commit</text>
+              <text x="544" y="208">push</text>
+              <text x="700" y="68">merge</text>
+              <text x="344" y="308">feature</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── THEME ───────────────────────────────────── -->
+    <section class="theme" id="theme" aria-labelledby="theme-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="micro">Theme</p>
+          <h2 class="display" id="theme-title">Ink & Signal.</h2>
+          <p class="section-lede">
+            A warm dark editorial theme: ink surfaces, bone type, one amber accent. All three fonts are bundled
+            locally as woff2 with their OFL licenses, so the app renders correctly offline.
+          </p>
+        </div>
+        <div class="theme-grid">
+          <div class="swatch-board reveal">
+            <div class="swatch" style="--swatch:#0b0c0e"><span class="mono">#0b0c0e</span><span>ink-900 ground</span></div>
+            <div class="swatch" style="--swatch:#121316"><span class="mono">#121316</span><span>ink-800 surface</span></div>
+            <div class="swatch" style="--swatch:#ece7de"><span class="mono">#ece7de</span><span>bone text</span></div>
+            <div class="swatch" style="--swatch:#b3aca0"><span class="mono">#b3aca0</span><span>bone-dim</span></div>
+            <div class="swatch swatch--accent" style="--swatch:#ff8a3c"><span class="mono">#ff8a3c</span><span>signal accent</span></div>
+            <div class="swatch" style="--swatch:#58b888"><span class="mono">#58b888</span><span>ok</span></div>
+            <div class="swatch" style="--swatch:#e2b34c"><span class="mono">#e2b34c</span><span>warn</span></div>
+            <div class="swatch" style="--swatch:#e05a4f"><span class="mono">#e05a4f</span><span>danger</span></div>
+          </div>
+          <div class="type-specimens reveal">
+            <div class="specimen">
+              <span class="micro">Display · Instrument Serif</span>
+              <p class="specimen-display">GitScope reads the repository, not the wallpaper.</p>
+            </div>
+            <div class="specimen">
+              <span class="micro">UI · Archivo</span>
+              <p class="specimen-body">Status cards, file lists, dialogs, and toasts use a compact grotesque with tabular numerals for aligned counts.</p>
+            </div>
+            <div class="specimen">
+              <span class="micro">Data · IBM Plex Mono</span>
+              <p class="specimen-mono">$ git status -s<br />M frontend/src/main.js<br />A docs/README.md</p>
+            </div>
+            <div class="specimen">
+              <span class="micro">Texture</span>
+              <p class="specimen-body">A low-opacity fractal-noise grain sits above everything. Hairline rules separate sections instead of card shadows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── LIMITS ──────────────────────────────────── -->
+    <section class="limits" id="limits" aria-labelledby="limits-title">
+      <div class="container limits-grid">
+        <div>
+          <p class="micro reveal">Honesty</p>
+          <h2 class="display reveal" id="limits-title">What it is, and what it is not.</h2>
+          <p class="reveal section-lede">
+            A promotional page should not pretend the tool is finished. These are the real boundaries today.
+          </p>
+        </div>
+        <div class="limits-columns">
+          <div class="limits-col reveal">
+            <h3>It is</h3>
+            <ul>
+              <li>A desktop app built with Go and Wails v2</li>
+              <li>Wired to real Git output, not mock data</li>
+              <li>Keyboard-first: palette, page jumps, filters, Esc</li>
+              <li>Accessible: focus rings, focus trap, aria-live, reduced motion</li>
+              <li>Offline-capable UI fonts and icons</li>
+            </ul>
+          </div>
+          <div class="limits-col reveal">
+            <h3>It is not</h3>
+            <ul>
+              <li>A hosted service or account-based product</li>
+              <li>A visual commit graph editor yet</li>
+              <li>Per-file or hunk staging yet</li>
+              <li>Persistent recent-repository history yet</li>
+              <li>A replacement for Git itself; Git must be on PATH</li>
+            </ul>
+          </div>
+          <div class="limits-col reveal">
+            <h3>Requirements</h3>
+            <ul>
+              <li>Go 1.25 or later</li>
+              <li>Node.js 18 or later</li>
+              <li>Git installed and available on PATH</li>
+              <li>Wails CLI for desktop builds</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BUILD ───────────────────────────────────── -->
+    <section class="build" id="build" aria-labelledby="build-title">
+      <div class="container build-grid">
+        <div>
+          <p class="micro reveal">Build</p>
+          <h2 class="display reveal" id="build-title">Clone, tidy, build.</h2>
+          <p class="reveal section-lede">
+            The frontend has its own package.json inside <span class="mono">gitscope-wails/frontend</span>.
+            Outside Wails dev mode the UI renders, but Git actions need the Go bindings.
+          </p>
+        </div>
+        <div class="build-panel reveal">
+          <div class="code-bar">
+            <span class="micro">terminal</span>
+            <button class="copy-btn mono" type="button" data-copy>Copy</button>
+          </div>
+          <pre class="code-block"><code id="buildCode">git clone https://github.com/Aswanidev-vs/gitscope.git
+cd gitscope
+go mod tidy
+cd gitscope-wails
+wails build</code></pre>
+          <p class="build-note mono">Binary lands at build/bin/gitscope-wails (or .exe on Windows).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-name">GitScope</span>
+        <span class="mono footer-version">v2.0.2 · MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Aswanidev-vs/gitscope" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="#atlas">Atlas</a>
+        <a href="#build">Build</a>
+      </div>
+      <p class="footer-note">
+        Fonts: Instrument Serif, Archivo, IBM Plex Mono (OFL). Icons are inline SVG. No trackers, no analytics.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
